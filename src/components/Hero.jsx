@@ -1,5 +1,5 @@
 import Photo from './Photo';
-import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Brand } from './Shared';
 
 export default function Hero() {
@@ -47,9 +47,6 @@ export default function Hero() {
         <a href="#work">
           <ArrowDown size={15} /> SCROLL TO EXPLORE
         </a>
-        <span>
-          SAMPLE BIKE PHOTOGRAPHY <MoveUpRight size={14} />
-        </span>
       </div>
     </section>
   );

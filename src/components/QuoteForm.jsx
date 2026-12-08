@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Upload, CheckCircle2, AlertCircle, X } from 'lucide-react';
-import { services } from '../data/content';
+import {
+  ArrowUpRight,
+  Upload,
+  CheckCircle2,
+  AlertCircle,
+  X,
+  Copy,
+  Check,
+  MessageSquare,
+} from 'lucide-react';
+import { business, services } from '../data/content';
 
 const initial = {
   name: '',
@@ -16,16 +25,37 @@ const initial = {
 const fields = [
   ['name', 'Your name', 'Your full name', 'text', 'name'],
   ['phone', 'Contact number', 'Your phone number', 'tel', 'tel'],
-  ['contact', 'Email or Messenger', 'Email address or profile link', 'text', 'email'],
+  ['contact', 'Email or Facebook name', 'Email address or Facebook profile', 'text', 'email'],
   ['brand', 'Motorcycle brand', 'e.g. Yamaha, Honda, Kawasaki', 'text', 'off'],
-  ['model', 'Motorcycle model', 'e.g. NMAX, Click, Ninja', 'text', 'off'],
+  ['model', 'Motorcycle model', 'e.g. NMAX, Click, Mio Soulty', 'text', 'off'],
   ['part', 'Part to be painted', 'e.g. Full bike, fairings, wheels', 'text', 'off'],
   ['color', 'Preferred color', 'Got a color in mind?', 'text', 'off'],
 ];
+
+function buildQuoteMessage(values, file) {
+  const lines = [
+    "Hi GARWORKZ! I'd like to request a quote:",
+    '',
+    `Name: ${values.name.trim()}`,
+    `Contact: ${values.phone.trim()}`,
+    `Email / Facebook: ${values.contact.trim()}`,
+    `Motorcycle: ${values.brand.trim()} ${values.model.trim()}`,
+    `Service: ${values.service.trim()}`,
+    `Part(s): ${values.part.trim()}`,
+    `Preferred Color: ${values.color.trim() || 'Open to suggestions'}`,
+  ];
+  if (values.message.trim()) lines.push(`Details: ${values.message.trim()}`);
+  if (file) lines.push(`Reference Photo: ${file.name} (will attach in chat)`);
+  return lines.join('\n');
+}
+
 export default function QuoteForm() {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [file, setFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [summary, setSummary] = useState('');
+  const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -39,14 +69,27 @@ export default function QuoteForm() {
     window.addEventListener('quote-service', selectService);
     return () => window.removeEventListener('quote-service', selectService);
   }, []);
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl('');
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
   const update = (event) => {
     setValues((current) => ({ ...current, [event.target.name]: event.target.value }));
     setErrors((current) => ({ ...current, [event.target.name]: undefined }));
     setStatus('');
+    setSummary('');
+    setCopied(false);
   };
   const selectFile = (event) => {
     const candidate = event.target.files[0];
     setStatus('');
+    setSummary('');
+    setCopied(false);
     if (!candidate) return;
     if (
       !['image/jpeg', 'image/png', 'image/webp'].includes(candidate.type) ||
@@ -63,6 +106,17 @@ export default function QuoteForm() {
     setFile(candidate);
     setErrors((current) => ({ ...current, image: undefined }));
   };
+  const copySummary = async (text = summary) => {
+    if (!text) return false;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+      return true;
+    } catch {
+      return false;
+    }
+  };
   const submit = async (event) => {
     event.preventDefault();
     const next = {};
@@ -72,7 +126,7 @@ export default function QuoteForm() {
     if (values.phone.trim() && !/^[+\d\s().-]{7,25}$/.test(values.phone.trim()))
       next.phone = 'Enter a valid contact number.';
     if (values.contact.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.contact.trim()))
-      next.contact = 'Enter a valid email address or use your Messenger profile link.';
+      next.contact = 'Enter a valid email address or use your Facebook profile name.';
     if (errors.image) next.image = errors.image;
     setErrors(next);
     if (Object.keys(next).length) {
@@ -95,19 +149,13 @@ export default function QuoteForm() {
         if (!response.ok) throw new Error('Unable to send your request. Please try again.');
         setStatus('Your quote request has been sent.');
       } else {
-        const text = `GARWORKZ — QUOTE REQUEST\n\n${Object.entries(values)
-          .map(([key, value]) => `${key.toUpperCase()}: ${value.trim() || 'Not specified'}`)
-          .join(
-            '\n',
-          )}\n\nREFERENCE: ${file ? file.name + ' (attach this image separately when sending)' : 'None'}\n\nThis request was saved locally. It has not been sent to GARWORKZ.`;
-        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'garworkz-quote-request.txt';
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const text = buildQuoteMessage(values, file);
+        setSummary(text);
+        const didCopy = await copySummary(text);
         setStatus(
-          'Your quote summary is ready. Nothing has been sent. Keep your reference image to attach when you contact the shop.',
+          didCopy
+            ? 'Quote summary copied! Open Facebook to paste and send it, or tap Send via SMS.'
+            : 'Your quote summary is ready below. Copy it to send on Facebook, or tap Send via SMS.',
         );
       }
     } catch (error) {
@@ -121,6 +169,8 @@ export default function QuoteForm() {
       setBusy(false);
     }
   };
+  const smsHref =
+    business.phone && summary ? `sms:${business.phone}?body=${encodeURIComponent(summary)}` : null;
   return (
     <form ref={form} className="quote-form" noValidate onSubmit={submit}>
       <div className="form-heading">
@@ -194,7 +244,11 @@ export default function QuoteForm() {
             Reference image <span className="muted">(optional)</span>
           </label>
           <div className="upload-field">
-            <Upload size={22} />
+            {previewUrl ? (
+              <img className="upload-preview" src={previewUrl} alt="Selected reference preview" />
+            ) : (
+              <Upload size={22} />
+            )}
             <span>
               {file ? file.name : 'Choose an image for your inspiration'}
               <small>JPG, PNG, or WebP · Up to 10 MB</small>
@@ -215,6 +269,7 @@ export default function QuoteForm() {
               className="remove-file"
               onClick={() => {
                 setFile(null);
+                setSummary('');
                 upload.current.value = '';
               }}
             >
@@ -232,10 +287,10 @@ export default function QuoteForm() {
       <p className="form-note">
         {endpoint
           ? 'Your details will only be used to respond to your project request.'
-          : 'Preview mode: save your quote summary to your device. Online sending will be available when shop contact details are added.'}
+          : 'We’ll format and copy your quote so you can paste it straight into Facebook or send it by SMS.'}
       </p>
       <button type="submit" className="button button-purple submit-button" disabled={busy}>
-        {busy ? 'Sending…' : endpoint ? 'Request a quote' : 'Save my quote request'}
+        {busy ? 'Sending…' : endpoint ? 'Request a quote' : 'Prepare my quote'}
         <ArrowUpRight size={19} />
       </button>
       {status && (
@@ -243,6 +298,48 @@ export default function QuoteForm() {
           {failed ? <AlertCircle size={20} /> : <CheckCircle2 size={20} />}
           {status}
         </p>
+      )}
+      {summary && (
+        <div className="quote-handoff">
+          <div className="quote-handoff-top">
+            <span>YOUR QUOTE SUMMARY</span>
+            <button type="button" className="copy-button" onClick={() => copySummary()}>
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              {copied ? 'Copied' : 'Copy text'}
+            </button>
+          </div>
+          <pre className="quote-preview">{summary}</pre>
+          {file && (
+            <p className="handoff-tip">
+              Tip: attach <strong>{file.name}</strong> directly in Facebook chat after pasting.
+            </p>
+          )}
+          <div className="handoff-actions">
+            {business.facebook && (
+              <a
+                className="facebook-button"
+                href={business.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => copySummary()}
+              >
+                <span className="facebook-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.4V21h3.1z" />
+                  </svg>
+                </span>
+                <span>Open Facebook &amp; Paste</span>
+                <ArrowUpRight size={16} />
+              </a>
+            )}
+            {smsHref && (
+              <a className="button button-outline sms-button" href={smsHref}>
+                <MessageSquare size={16} />
+                <span>Send via SMS</span>
+              </a>
+            )}
+          </div>
+        </div>
       )}
     </form>
   );

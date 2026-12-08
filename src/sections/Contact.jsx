@@ -50,17 +50,21 @@ export default function Contact() {
               </p>
             </div>
             <div className="social-links">
-              {['facebook', 'messenger', 'instagram'].map((social) =>
-                business[social] ? (
-                  <a key={social} href={business[social]} target="_blank" rel="noopener noreferrer">
-                    {social}
-                    <ArrowUpRight size={14} />
-                  </a>
-                ) : (
-                  <span key={social} title="Link coming soon">
-                    {social} <span className="social-pending">soon</span>
+              {business.facebook && (
+                <a
+                  className="facebook-button"
+                  href={business.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="facebook-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                      <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.4V21h3.1z" />
+                    </svg>
                   </span>
-                ),
+                  <span>Follow us on Facebook</span>
+                  <ArrowUpRight size={16} />
+                </a>
               )}
             </div>
           </div>

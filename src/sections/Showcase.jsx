@@ -92,11 +92,11 @@ export function Finish() {
       <div className="container finish-layout">
         <div className="finish-photo">
           <Photo
-            src="/images/detail.jpg"
+            src="/images/garworkz/finish-collage.webp"
             loading="lazy"
-            width="1000"
-            height="800"
-            alt="Sample motorcycle details showing metallic surfaces and bodywork"
+            width="935"
+            height="1024"
+            alt="Collage of five custom-painted motorcycles by GARWORKZ"
           />
           <span className="image-tag">THE DETAILS MAKE THE DIFFERENCE</span>
         </div>
@@ -125,7 +125,6 @@ export function Finish() {
               </li>
             ))}
           </ul>
-          <p className="sample-note">Sample detail photography</p>
         </div>
       </div>
     </section>
@@ -205,11 +204,11 @@ export function StreetGallery() {
         >
           <figure>
             <Photo
-              src="/images/hero.jpg"
+              src="/images/garworkz/street-01.webp"
               loading="lazy"
-              width="1800"
-              height="1200"
-              alt="Motorcyclist riding a cruiser on an open road at sunset, sample photo"
+              width="768"
+              height="530"
+              alt="Custom silver Mio Soulty and red motorcycle at a night ride fuel stop"
             />
             <figcaption>
               FOR THE LOVE OF THE RIDE <ArrowUpRight size={18} />
@@ -217,11 +216,11 @@ export function StreetGallery() {
           </figure>
           <figure>
             <Photo
-              src="/images/custom.jpg"
+              src="/images/garworkz/street-02.webp"
               loading="lazy"
-              width="1000"
-              height="667"
-              alt="Custom motorcycle inspiration, sample photo"
+              width="768"
+              height="530"
+              alt="Red and silver custom scooter parked on the street"
             />
             <figcaption>
               MAKE EVERY MILE YOURS <ArrowUpRight size={18} />
@@ -229,18 +228,30 @@ export function StreetGallery() {
           </figure>
           <figure>
             <Photo
-              src="/images/sport.jpg"
+              src="/images/garworkz/street-03.webp"
               loading="lazy"
-              width="1600"
-              height="1067"
-              alt="Red sport motorcycle inspiration, sample photo"
+              width="768"
+              height="530"
+              alt="Lineup of custom-painted scooters parked together at dusk"
             />
             <figcaption>
               A LITTLE MORE CHARACTER <ArrowUpRight size={18} />
             </figcaption>
           </figure>
+          <figure>
+            <Photo
+              src="/images/garworkz/street-04.webp"
+              loading="lazy"
+              width="768"
+              height="530"
+              alt="Blue and black Yamaha Aerox parked on the street"
+            />
+            <figcaption>
+              BUILT FOR THE OPEN ROAD <ArrowUpRight size={18} />
+            </figcaption>
+          </figure>
         </div>
-        <p className="sample-note">STREET INSPIRATION — Customer bike photos coming soon.</p>
+        <p className="sample-note">SEEN ON THE STREET — Customer builds on the road.</p>
       </div>
     </section>
   );

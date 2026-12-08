@@ -1,5 +1,4 @@
 import { ArrowUpRight } from 'lucide-react';
-import { Brand } from './Shared';
 import { business } from '../data/content';
 
 export default function Footer() {
@@ -8,7 +7,13 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <a href="#home" aria-label="GARWORKZ home">
-            <Brand />
+            <img
+              className="footer-brand-mark"
+              src={business.brandMark}
+              alt="GARWORKZ"
+              width="432"
+              height="512"
+            />
           </a>
           <p>YOUR BIKE. YOUR COLOR. OUR CRAFT.</p>
           <a className="back-top" href="#home">

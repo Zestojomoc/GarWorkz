@@ -14,7 +14,8 @@ export default function Work() {
     requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
   };
   const filtered = projects.filter(
-    (project) => category === 'All' || project.category === category,
+    (project) =>
+      category === 'All' || project.category === category || project.categories?.includes(category),
   );
   return (
     <section id="work" className="section container">
@@ -62,7 +63,11 @@ export default function Work() {
                 width="800"
                 height="600"
               />
-              <span className="image-tag">{project.category}</span>
+              <span className="image-tag">
+                {category !== 'All' && project.categories?.includes(category)
+                  ? category
+                  : project.category}
+              </span>
               <span className="project-open">
                 <ArrowUpRight size={22} />
               </span>
@@ -73,7 +78,7 @@ export default function Work() {
                 <h3>{project.title}</h3>
                 <span>{project.finish}</span>
               </div>
-              <span className="project-number">0{i + 1}</span>
+              <span className="project-number">{String(i + 1).padStart(2, '0')}</span>
             </div>
           </button>
         ))}
@@ -85,9 +90,7 @@ export default function Work() {
           </div>
         )}
       </div>
-      <p className="sample-note">
-        PREVIEW COLLECTION — Sample photography. Actual GARWORKZ projects coming soon.
-      </p>
+      <p className="sample-note">PREVIEW COLLECTION</p>
       {selected && (
         <Suspense fallback={<p role="status">Opening project…</p>}>
           <ProjectModal project={selected} onClose={closeProject} />

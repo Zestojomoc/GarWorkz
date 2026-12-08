@@ -7,18 +7,20 @@ export default function BeforeAfterSlider() {
   return (
     <div className="comparison" style={{ '--position': `${position}%` }}>
       <Photo
-        src="/images/custom.jpg"
-        alt="Sample motorcycle in full color"
-        width="1000"
-        height="667"
+        src="/images/garworkz/transformation.webp"
+        style={{ objectPosition: '50% 74%' }}
+        alt="Orange and black Honda Click in full color"
+        width="768"
+        height="1024"
         loading="lazy"
       />
       <div className="comparison-before">
         <Photo
-          src="/images/custom.jpg"
-          alt="The same sample motorcycle with a simulated faded treatment"
-          width="1000"
-          height="667"
+          src="/images/garworkz/transformation.webp"
+          style={{ objectPosition: '50% 74%' }}
+          alt="The same Honda Click with a simulated faded treatment"
+          width="768"
+          height="1024"
           loading="lazy"
         />
       </div>

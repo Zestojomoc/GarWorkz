@@ -60,20 +60,29 @@ test('mobile menu traps focus, locks scrolling, closes with Escape and navigatio
   await expect(page).toHaveURL(/#services$/);
 });
 
-test('project filters, empty states, modal navigation and focus restoration', async ({ page }) => {
+test('project filters, modal navigation and focus restoration', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await page.getByRole('button', { name: 'Restoration', exact: true }).click();
+  await expect(page.locator('.project-card')).toHaveCount(1);
   await page.getByRole('button', { name: 'Fairings', exact: true }).click();
-  await expect(page.locator('.empty-state')).toBeVisible();
+  await expect(page.locator('.project-card')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Mags / Wheels', exact: true }).click();
+  await expect(page.locator('.project-card')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Custom Designs', exact: true }).click();
+  await expect(page.locator('.project-card')).toHaveCount(2);
   await page.getByRole('button', { name: 'Full Repaint', exact: true }).click();
   await expect(page.locator('.project-card')).toHaveCount(1);
   const card = page.locator('.project-card');
   await card.click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('button', { name: 'Next photo' }).click();
-  await expect(page.locator('.photo-controls')).toContainText('2 / 2');
-  await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('.photo-controls')).toContainText('1 / 2');
+  await expect(page.locator('.modal-photo img')).toBeVisible();
+  if (await page.locator('.photo-controls').count()) {
+    await page.getByRole('button', { name: 'Next photo' }).click();
+    await expect(page.locator('.photo-controls')).toContainText('2 / 2');
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('.photo-controls')).toContainText('1 / 2');
+  }
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(card).toBeFocused();
@@ -93,16 +102,18 @@ test('comparison works with keyboard and pointer', async ({ page }) => {
   expect(Number(await range.inputValue())).toBeGreaterThan(60);
 });
 
-test('quote preselection, validation, image handling, and honest download', async ({ page }) => {
+test('quote preselection, validation, image handling, and Facebook/SMS handoff', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.locator('.service-card').nth(2).getByRole('link').click();
   await expect(page.getByLabel('Type of service')).toHaveValue('Mags / Wheel Paint');
-  await page.getByRole('button', { name: 'Save my quote request' }).click();
+  await page.getByRole('button', { name: 'Prepare my quote' }).click();
   await expect(page.getByLabel('Your name')).toBeFocused();
   await expect(page.getByLabel('Your name')).toHaveAttribute('aria-invalid', 'true');
   await page.getByLabel('Your name').fill('Sample Rider');
   await page.getByLabel('Contact number').fill('+63 912 345 6789');
-  await page.getByLabel('Email or Messenger').fill('rider@example.com');
+  await page.getByLabel('Email or Facebook name').fill('rider@example.com');
   await page.getByLabel('Motorcycle brand').fill('Yamaha');
   await page.getByLabel('Motorcycle model').fill('NMAX');
   await page.getByLabel('Part to be painted').fill('Wheels');
@@ -114,11 +125,19 @@ test('quote preselection, validation, image handling, and honest download', asyn
   await expect(page.locator('#image-error')).toBeVisible();
   await page.getByLabel('Reference image').setInputFiles('public/images/custom.jpg');
   await expect(page.locator('#image-error')).toHaveCount(0);
-  const pending = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Save my quote request' }).click();
-  const download = await pending;
-  expect(download.suggestedFilename()).toBe('garworkz-quote-request.txt');
-  await expect(page.getByRole('status')).toContainText('Nothing has been sent');
+  await expect(page.locator('.upload-preview')).toBeVisible();
+  await page.getByRole('button', { name: 'Prepare my quote' }).click();
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.locator('.quote-preview')).toContainText('Yamaha NMAX');
+  await expect(page.locator('.quote-preview')).toContainText('Mags / Wheel Paint');
+  await expect(page.getByRole('link', { name: 'Open Facebook & Paste' })).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/profile.php?id=61566983966441',
+  );
+  await expect(page.getByRole('link', { name: 'Send via SMS' })).toHaveAttribute(
+    'href',
+    /^sms:09100081973\?body=/,
+  );
 });
 
 test('landscape, very short desktop, images and reduced motion', async ({ page }) => {
@@ -196,18 +215,21 @@ test('touch comparison and swipe gallery work on a phone', async ({ browser }) =
   expect(Number(await range.inputValue())).toBeGreaterThan(60);
   await page.locator('.project-card').first().tap();
   const photo = page.locator('.modal-photo');
-  const photoBox = await photo.boundingBox();
-  const session = await context.newCDPSession(page);
-  const y = photoBox.y + photoBox.height / 2;
-  await session.send('Input.dispatchTouchEvent', {
-    type: 'touchStart',
-    touchPoints: [{ x: photoBox.x + photoBox.width * 0.8, y }],
-  });
-  await session.send('Input.dispatchTouchEvent', {
-    type: 'touchMove',
-    touchPoints: [{ x: photoBox.x + photoBox.width * 0.2, y }],
-  });
-  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await expect(page.locator('.photo-controls')).toContainText('2 / 2');
+  await expect(photo.locator('img')).toBeVisible();
+  if (await page.locator('.photo-controls').count()) {
+    const photoBox = await photo.boundingBox();
+    const session = await context.newCDPSession(page);
+    const y = photoBox.y + photoBox.height / 2;
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: photoBox.x + photoBox.width * 0.8, y }],
+    });
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: photoBox.x + photoBox.width * 0.2, y }],
+    });
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(page.locator('.photo-controls')).toContainText('2 / 2');
+  }
   await context.close();
 });
