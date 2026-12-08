@@ -117,7 +117,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 [id] {
-  scroll-margin-top: 25px;
+  scroll-margin-top: 100px;
 }
 .container {
   width: min(1280px, calc(100% - clamp(36px, 8.3vw, 128px)));
@@ -343,34 +343,34 @@ textarea:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 18px;
 }
 .mobile-menu nav > a:not(.button) {
-  padding: 17px 0;
+  padding: 13px 0;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 28px;
 }
 .mobile-menu nav > a > span {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--purple);
 }
 .mobile-menu nav > a > svg {
   margin-left: auto;
 }
 .mobile-menu nav > .button {
-  margin-top: 24px;
+  margin-top: 20px;
   width: 100%;
 }
 .micro {
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 1.8px;
   color: var(--muted);
-  margin-top: 30px;
+  margin-top: 20px;
 }
 .hero {
   position: relative;
@@ -425,19 +425,20 @@ textarea:focus-visible {
 }
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 31px;
 }
 .hero-bottom {
   position: absolute;
-  bottom: 25px;
+  bottom: 20px;
   left: 0;
   right: 0;
   display: flex;
   justify-content: space-between;
   color: #aaa9b0;
-  font-size: 8px;
-  letter-spacing: 1.8px;
+  font-size: 10px;
+  letter-spacing: 1.6px;
   gap: 20px;
 }
 .hero-bottom > a,
@@ -447,7 +448,7 @@ textarea:focus-visible {
   gap: 10px;
 }
 .hero-bottom > a {
-  min-height: 30px;
+  min-height: 44px;
 }
 .hero-stamp {
   position: absolute;
@@ -492,7 +493,8 @@ textarea:focus-visible {
   margin-bottom: 28px;
 }
 .filter {
-  min-height: 42px;
+  min-height: 44px;
+  min-width: 48px;
   padding: 10px 17px;
   border: 1px solid #ffffff15;
   background: transparent;
@@ -694,9 +696,9 @@ textarea:focus-visible {
   bottom: 15px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 8px;
-  letter-spacing: 2px;
-  padding: 7px;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  padding: 7px 10px;
   background: #101011c4;
   pointer-events: none;
   white-space: nowrap;
@@ -959,7 +961,9 @@ textarea:focus-visible {
   margin-bottom: 5px;
 }
 .contact-details p > a {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .social-links {
   display: flex;
@@ -1170,8 +1174,8 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 8px 14px;
   background: #241f2c;
   border: 1px solid #ffffff26;
   color: #f3f2f2;
@@ -1260,8 +1264,11 @@ textarea:focus-visible {
 }
 .footer-bottom nav a {
   min-height: 44px;
-  display: flex;
+  min-width: 44px;
+  padding-inline: 4px;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
 }
 .footer-bottom > span:last-child {
   letter-spacing: 1px;
@@ -1351,7 +1358,7 @@ textarea:focus-visible {
 }
 .modal-copy dt {
   font-size: 10px;
-  color: #92869f;
+  color: #a99eb6;
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -1432,6 +1439,9 @@ textarea:focus-visible {
   }
 }
 @media (max-width: 1023px) {
+  [id] {
+    scroll-margin-top: 92px;
+  }
   .desktop-nav {
     display: none;
   }
@@ -1525,15 +1535,15 @@ textarea:focus-visible {
     padding-bottom: 325px;
   }
   .hero .eyebrow {
-    font-size: 8px;
-    letter-spacing: 1.8px;
-    margin-bottom: 22px;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    margin-bottom: 20px;
   }
   .hero h1 {
     font-size: clamp(3.65rem, 11.9vw, 5.7rem);
   }
   .hero-description {
-    font-size: 14px;
+    font-size: 15px;
     margin-top: 20px;
   }
   .hero-actions {
@@ -1541,15 +1551,15 @@ textarea:focus-visible {
     gap: 10px;
   }
   .hero-actions .button {
-    padding-inline: 17px;
-    gap: 18px;
+    padding-inline: 16px;
+    gap: 14px;
     min-height: 47px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .hero-bottom {
-    bottom: 16px;
-    font-size: 7px;
-    letter-spacing: 1px;
+    bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
     align-items: center;
   }
   .hero-bottom > span {
@@ -1582,18 +1592,19 @@ textarea:focus-visible {
     font-size: 14px;
   }
   .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.8px;
     margin-bottom: 16px;
   }
   .filter-list {
-    gap: 7px;
+    gap: 8px;
     margin-bottom: 25px;
   }
   .filter {
-    font-size: 10px;
-    padding: 10px 13px;
+    font-size: 11px;
+    padding: 10px 14px;
     min-height: 44px;
+    min-width: 48px;
   }
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1615,27 +1626,27 @@ textarea:focus-visible {
     font-size: 23px;
   }
   .project-meta p {
-    font-size: 8px;
-    letter-spacing: 1px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
   }
   .project-meta div > span {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.5;
   }
   .image-tag {
     top: 10px;
     left: 10px;
-    font-size: 7px;
-    padding: 5px 7px;
+    font-size: 10px;
+    padding: 6px 9px;
   }
   .project-open {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     right: 10px;
     bottom: 10px;
   }
   .sample-note {
-    font-size: 9px;
+    font-size: 11px;
   }
   .split {
     grid-template-columns: 1fr;
@@ -1708,20 +1719,20 @@ textarea:focus-visible {
     gap: 6px;
   }
   .carousel-buttons .icon-button {
-    width: 40px;
+    width: 44px;
     height: 44px;
   }
   .street-track {
     gap: 14px;
   }
   .street-track figure {
-    flex-basis: 87%;
+    flex-basis: 84%;
     aspect-ratio: 1.2;
   }
   .street-track figcaption {
-    font-size: 8px;
-    letter-spacing: 1px;
-    padding: 30px 13px 15px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    padding: 30px 14px 15px;
   }
   .about-layout {
     grid-template-columns: 1fr;
@@ -1777,10 +1788,10 @@ textarea:focus-visible {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .footer-bottom nav {
-    gap: 25px;
+    gap: 14px;
   }
   .modal-inner {
     grid-template-columns: 1fr;
@@ -1824,15 +1835,15 @@ textarea:focus-visible {
     gap: 8px;
   }
   .hero-actions .button {
-    padding: 13px 12px;
-    gap: 13px;
-    font-size: 9px;
+    padding: 12px 13px;
+    gap: 10px;
+    font-size: 11px;
   }
   .hero h1 {
     font-size: clamp(3.25rem, 13vw, 4.5rem);
   }
   .hero .eyebrow {
-    font-size: 7px;
+    font-size: 10px;
     letter-spacing: 1.4px;
   }
   .craft-strip {
@@ -1901,11 +1912,8 @@ textarea:focus-visible {
   .quote-form {
     padding: 24px 18px;
   }
-  .carousel-buttons {
-    display: none;
-  }
   .street-track figure {
-    flex-basis: 92%;
+    flex-basis: 84%;
   }
   .street-section h2 {
     font-size: clamp(2rem, 8vw, 3rem);

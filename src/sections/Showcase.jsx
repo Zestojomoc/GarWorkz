@@ -93,7 +93,7 @@ export function Finish() {
         <div className="finish-photo">
           <Photo
             src="/images/garworkz/finish-collage.webp"
-            loading="lazy"
+            decoding="async"
             width="935"
             height="1024"
             alt="Collage of five custom-painted motorcycles by GARWORKZ"

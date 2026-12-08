@@ -57,7 +57,7 @@ export default function ProjectModal({ project, onClose }) {
         >
           <Photo
             src={project.photos[index]}
-            alt={`${project.model}, sample photo ${index + 1}`}
+            alt={`${project.model}, photo ${index + 1}`}
             width="1200"
             height="800"
           />
@@ -80,7 +80,7 @@ export default function ProjectModal({ project, onClose }) {
           )}
         </div>
         <div className="modal-copy">
-          <p className="eyebrow">SAMPLE CONCEPT · {project.category}</p>
+          <p className="eyebrow">GARWORKZ · {project.category}</p>
           <h2 id="project-title">{project.title}</h2>
           <p>{project.description}</p>
           <dl>
@@ -89,13 +89,10 @@ export default function ProjectModal({ project, onClose }) {
               <dd>{project.model}</dd>
             </div>
             <div>
-              <dt>Finish concept</dt>
+              <dt>Finish</dt>
               <dd>{project.finish}</dd>
             </div>
           </dl>
-          <p className="sample-note">
-            Preview imagery and concept details. Not a completed GARWORKZ project.
-          </p>
           <span onClick={onClose}>
             <QuoteLink className="button button-purple">Plan a finish like this</QuoteLink>
           </span>

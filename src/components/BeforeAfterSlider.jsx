@@ -12,7 +12,7 @@ export default function BeforeAfterSlider() {
         alt="Orange and black Honda Click in full color"
         width="768"
         height="1024"
-        loading="lazy"
+        decoding="async"
       />
       <div className="comparison-before">
         <Photo
@@ -21,7 +21,7 @@ export default function BeforeAfterSlider() {
           alt="The same Honda Click with a simulated faded treatment"
           width="768"
           height="1024"
-          loading="lazy"
+          decoding="async"
         />
       </div>
       <span className="comparison-label before-label">BEFORE</span>
